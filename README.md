@@ -92,7 +92,9 @@ upstream's history, not to "this tag and everything after it." To fix:
 2. Re-apply the same intent by hand in `/tmp/agterm-src`:
    - `project.yml`: `ARCHS: arm64` → `ARCHS: arm64 x86_64`, and add `--arch arm64 --arch x86_64` to
      the post-build script's `swift build`/`--show-bin-path` invocations for `agtermctl` and
-     `agterm-session-host`.
+     `agterm-session-host`. Also set `buildArchitectures: useTargetSettings` under the `agterm`
+     scheme's `build:`, because xcodegen 2.47+ defaults schemes to "Match Run Destination", which
+     builds only the runner's arch and ignores `ARCHS`.
    - `scripts/build.sh`: the `xcodebuild` call passes `ARCHS=arm64`, which overrides `project.yml`.
      Change it to `ARCHS="arm64 x86_64"`, or the `agterm` binary itself comes out arm64-only.
    - `scripts/setup.sh`: change GhosttyKit's `-Dxcframework-target=native` to `universal`, fold that

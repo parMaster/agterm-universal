@@ -1,5 +1,5 @@
 diff --git a/project.yml b/project.yml
-index b04b75f..5116fa5 100644
+index b04b75f..1f5d238 100644
 --- a/project.yml
 +++ b/project.yml
 @@ -16,7 +16,7 @@ settings:
@@ -20,6 +20,16 @@ index b04b75f..5116fa5 100644
            [ "${AGTERM_HELPER_HASHING:-}" = 1 ] && helper+=(-Xswiftc -enable-incremental-file-hashing)
            swift build "${helper[@]}" --product agtermctl
            swift build "${helper[@]}" --product agterm-session-host
+@@ -266,6 +266,9 @@ targets:
+ schemes:
+   agterm:
+     build:
++      # local patch (agterm-universal): xcodegen 2.47+ defaults schemes to Match Run Destination, which
++      # builds only the runner's arch and ignores ARCHS, so the agterm binary came out arm64-only.
++      buildArchitectures: useTargetSettings
+       targets:
+         agterm: all
+         agtermUITests: [test]
 diff --git a/scripts/build.sh b/scripts/build.sh
 index a4b20cd..0de3838 100755
 --- a/scripts/build.sh
