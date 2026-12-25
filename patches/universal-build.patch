@@ -1,5 +1,5 @@
 diff --git a/project.yml b/project.yml
-index b04b75f..1f5d238 100644
+index 95904ac..3896b64 100644
 --- a/project.yml
 +++ b/project.yml
 @@ -16,7 +16,7 @@ settings:
@@ -11,16 +11,16 @@ index b04b75f..1f5d238 100644
      ONLY_ACTIVE_ARCH: NO
      SWIFT_STRICT_CONCURRENCY: complete
      # The agtermTests scheme intentionally builds serially so the app's deep-sign
-@@ -163,7 +163,7 @@ targets:
-           # scripts/with-helper-prebuild.sh must build the same way.
+@@ -160,7 +160,7 @@ targets:
            config=release
            [ "$CONFIGURATION" = Debug ] && config=debug
+           config="${AGTERM_HELPER_CONFIG:-$config}"
 -          helper=(--package-path "$core" --scratch-path "$core/.build/helpers" -c "$config")
 +          helper=(--package-path "$core" --arch arm64 --arch x86_64 --scratch-path "$core/.build/helpers" -c "$config")
            [ "${AGTERM_HELPER_HASHING:-}" = 1 ] && helper+=(-Xswiftc -enable-incremental-file-hashing)
            swift build "${helper[@]}" --product agtermctl
            swift build "${helper[@]}" --product agterm-session-host
-@@ -266,6 +266,9 @@ targets:
+@@ -264,6 +264,9 @@ targets:
  schemes:
    agterm:
      build:
